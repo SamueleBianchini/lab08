@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="it.unibo.deathnote.TestDeathNote" tests="5" skipped="0" failures="4" errors="0" timestamp="2025-11-12T09:47:45.936Z" hostname="BIANCOZZ" time="0.224">
+  <properties/>
+  <testcase name="testDetailsDeath()" classname="it.unibo.deathnote.TestDeathNote" time="0.171">
+    <failure message="java.lang.NullPointerException" type="java.lang.NullPointerException">java.lang.NullPointerException
+	at it.unibo.deathnote.DeathNoteImpl.writeDeathDetails(DeathNoteImpl.java:43)
+	at it.unibo.deathnote.TestDeathNote.testDetailsDeath(TestDeathNote.java:90)
+</failure>
+  </testcase>
+  <testcase name="testRuleNotEmpty()" classname="it.unibo.deathnote.TestDeathNote" time="0.004"/>
+  <testcase name="testHumanDeath()" classname="it.unibo.deathnote.TestDeathNote" time="0.026">
+    <failure message="java.lang.NullPointerException" type="java.lang.NullPointerException">java.lang.NullPointerException
+	at it.unibo.deathnote.DeathNoteImpl.writeName(DeathNoteImpl.java:35)
+	at it.unibo.deathnote.TestDeathNote.testHumanDeath(TestDeathNote.java:57)
+</failure>
+  </testcase>
+  <testcase name="testCauseDeath()" classname="it.unibo.deathnote.TestDeathNote" time="0.005">
+    <failure message="java.lang.NullPointerException" type="java.lang.NullPointerException">java.lang.NullPointerException
+	at it.unibo.deathnote.DeathNoteImpl.writeDeathCause(DeathNoteImpl.java:39)
+	at it.unibo.deathnote.TestDeathNote.testCauseDeath(TestDeathNote.java:72)
+</failure>
+  </testcase>
+  <testcase name="testIllegalRule()" classname="it.unibo.deathnote.TestDeathNote" time="0.01">
+    <failure message="java.lang.NullPointerException" type="java.lang.NullPointerException">java.lang.NullPointerException
+	at it.unibo.deathnote.DeathNoteImpl.getRule(DeathNoteImpl.java:27)
+	at it.unibo.deathnote.TestDeathNote.testIllegalRule(TestDeathNote.java:34)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
