@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 class TestDeathNote {
 
     private static final int MIN_MESSAGE_LENGTH = 10;
-    private static final int SLEEP = 6100;
+    private static final long SLEEP = 6100;
     private static final String FRANCO = "Gianfranco";
     private static final String MARIO = "Mario";
     private static final String KARTING = "Karting accident";
@@ -32,12 +32,19 @@ class TestDeathNote {
     void testIllegalRule() {
         try {
             deathNote.getRule(0);
-            deathNote.getRule(-1);
             Assertions.fail("Tried to access an illegal rule and didn't throw an error");
         } catch (final IllegalArgumentException e) {
             assertNotNull(e.getMessage());
             assertFalse(e.getMessage().isBlank());
             assertTrue(e.getMessage().length() >= MIN_MESSAGE_LENGTH);
+            try {
+                deathNote.getRule(-1);
+                Assertions.fail("Tried to access an illegal rule and didn't throw an error");
+            } catch (final IllegalArgumentException t) {
+                assertNotNull(t.getMessage());
+                assertFalse(t.getMessage().isBlank());
+                assertTrue(t.getMessage().length() >= MIN_MESSAGE_LENGTH);
+            }
         }
     }
 
@@ -87,16 +94,16 @@ class TestDeathNote {
     @Test
     void testDetailsDeath() throws InterruptedException {
         try {
-            deathNote.writeDeathDetails("Was escaping from an enderman");
+            deathNote.writeDetails("Was escaping from an enderman");
             Assertions.fail("Tried to write death details before the name but didn't get an error");
-        } catch (final IllegalStateException e) {
+        } catch (final IllegalArgumentException e) {
             deathNote.writeName(PIERO);
             assertEquals(deathNote.getWrittenMap().get(PIERO).get(HEART), "");
-            assertTrue(deathNote.writeDeathDetails(RAN));
+            assertTrue(deathNote.writeDetails(RAN));
             assertEquals(deathNote.getWrittenMap().get(PIERO).get(HEART), RAN);
             deathNote.writeName("Gianmarco");
             Thread.sleep(SLEEP);
-            assertFalse(deathNote.writeDeathDetails(RAN));
+            assertFalse(deathNote.writeDetails(RAN));
             assertEquals(deathNote.getWrittenMap().get("Gianmarco").get(HEART), "");
         }
     }
